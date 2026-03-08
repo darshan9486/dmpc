@@ -1,0 +1,38 @@
+# Secrets
+contracts/.env
+*.env
+.env*
+
+# MPC cluster data (key shares, identities, PIDs)
+cluster/
+fystack-selfhost-scripts/
+
+# mpcium source (separate repo)
+mpcium/
+
+# Build artifacts
+contracts/out/
+contracts/cache/
+contracts/lib/
+
+# Node
+ui/node_modules/
+ui/.next/
+
+# OS
+.DS_Store
+*.swp
+*.swo
+
+# Claude session files
+CLAUDE.md
+
+# Misc
+*.pid
+*.pdf
+
+# Compiled binaries
+tools/*/create-wallet
+tools/*/send-tx
+tools/*/sign-tx
+*.exe
