@@ -1,0 +1,10 @@
+{
+  "max_single_protocol_pct": 0.40,
+  "max_single_position_usdc": 500000,
+  "max_drawdown_pct": 0.05,
+  "max_options_delta": 0.30,
+  "max_options_notional_pct": 0.25,
+  "min_usdc_reserve_pct": 0.10,
+  "alert_on_breach": true,
+  "block_on_breach": false
+}

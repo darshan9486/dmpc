@@ -1,0 +1,26 @@
+[Unit]
+Description=DV Structured Vault Operator
+After=network.target nats.service consul.service
+Wants=nats.service
+
+[Service]
+Type=simple
+User=deploy
+WorkingDirectory=/home/deploy/dmpc/vault-operator
+ExecStart=/usr/bin/python3 /home/deploy/dmpc/vault-operator/operator.py
+Restart=on-failure
+RestartSec=30
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=vault-operator
+
+# Environment
+EnvironmentFile=/home/deploy/dmpc/vault-operator/.env
+
+# Security
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/home/deploy/dmpc/vault-operator
+
+[Install]
+WantedBy=multi-user.target

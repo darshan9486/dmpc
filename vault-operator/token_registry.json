@@ -1,0 +1,4 @@
+[
+  {"name": "USDC", "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "type": "base", "decimals": 6},
+  {"name": "aUSDC (Aave V3)", "address": "0x4e65fE4DbA92790696d040ac24Aa414708F5c0AB", "type": "atoken", "decimals": 6}
+]

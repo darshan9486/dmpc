@@ -53,7 +53,7 @@ contract MPCVaultPolicy {
 
     // ─── Events ─────────────────────────────────────────────────────────
 
-    event Executed(address indexed target, uint256 value, bytes4 selector);
+    event Executed(address indexed target, uint256 value, bytes4 selector, bytes32 calldataHash);
     event ProtocolApproved(address indexed protocol, bool approved);
     event FunctionApproved(address indexed protocol, bytes4 selector, bool approved);
     event TokenApproved(address indexed token, bool approved);
@@ -200,7 +200,7 @@ contract MPCVaultPolicy {
             revert ExecutionFailed(target, returnData);
         }
 
-        emit Executed(target, value, data.length >= 4 ? bytes4(data[:4]) : bytes4(0));
+        emit Executed(target, value, data.length >= 4 ? bytes4(data[:4]) : bytes4(0), keccak256(data));
         return returnData;
     }
 
@@ -220,7 +220,7 @@ contract MPCVaultPolicy {
         );
         require(success && (returnData.length == 0 || abi.decode(returnData, (bool))), "Transfer failed");
 
-        emit Executed(token, 0, bytes4(keccak256("transfer(address,uint256)")));
+        emit Executed(token, 0, bytes4(keccak256("transfer(address,uint256)")), keccak256(abi.encode(to, amount)));
     }
 
     /// @notice Approve a protocol to spend tokens (for DeFi interactions)

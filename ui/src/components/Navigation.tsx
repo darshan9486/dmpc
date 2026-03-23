@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { href: '/policy', label: 'Policy' },
   { href: '/docs', label: 'Overview' },
   { href: '/docs/protocol', label: 'Protocol Guide' },
+  { href: '/v2', label: 'v2' },
 ];
 
 export function Navigation() {
